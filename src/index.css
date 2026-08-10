@@ -1,0 +1,326 @@
+/* ===================================================
+   GLOBAL STYLES
+   This file sets the theme for the whole app:
+   colours, background, font and the basic look of
+   plain elements (headings, forms, inputs).
+   =================================================== */
+
+
+/* --- 1. Theme colours ---------------------------------
+   ":root" means "the whole page".
+   Variables start with "--". We can reuse them anywhere
+   by writing var(--name). If we want to change the blue
+   of the app, we only change it here, in one place.
+------------------------------------------------------ */
+:root {
+
+    /* softer, lighter blues than a plain flat blue */
+    --blue: #62aef7;
+    --blue-dark: #2f80e0;
+
+    --white: #ffffff;
+
+    /* A see-through white, used for the glass cards */
+    --glass: rgba(255, 255, 255, 0.18);
+
+    --radius: 24px;
+    /* how round the corners are (bigger = softer) */
+
+    /* one soft shadow we reuse everywhere:
+       x  y  blur  colour */
+    --soft-shadow: 0 12px 30px rgba(20, 57, 94, 0.15);
+}
+
+
+/* --- 2. Reset -----------------------------------------
+   "*" selects every element.
+   Browsers add their own margins and padding,
+   so we remove them to start from a clean page.
+------------------------------------------------------ */
+* {
+
+    margin: 0;
+    padding: 0;
+
+    /* padding and border are counted inside the width */
+    box-sizing: border-box;
+}
+
+
+/* --- 3. Page background -------------------------------
+   linear-gradient makes one colour fade into another.
+   180deg = top to bottom.
+   We put it on <html> so the blue always fills the
+   screen, even on a short page.
+------------------------------------------------------ */
+html {
+
+    min-height: 100%;
+
+    background: linear-gradient(180deg, var(--blue) 0%, var(--blue-dark) 100%);
+}
+
+
+body {
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    color: var(--white);
+
+    min-height: 100vh;
+}
+
+
+/* --- 4. Floating clouds -------------------------------
+   We are not allowed to add new HTML, so we draw the
+   clouds with ::before and ::after.
+   Every element can have these two invisible extra
+   boxes. They only appear if we give them content:"".
+
+   How one cloud is drawn:
+   radial-gradient(circle 90px at 15% 30%, white, transparent)
+        |            |         |            |        |
+        |            |         |            |        end colour
+        |            |         |            start colour
+        |            |         where the circle sits
+        |            how big the circle is
+        a round fade
+
+   Several radial-gradients in one line = several clouds.
+   Because the white fades into transparent, the edges
+   are blurry, so they look like soft clouds.
+------------------------------------------------------ */
+body::before,
+body::after {
+
+    content: "";
+    /* required, even when empty */
+
+    position: fixed;
+    /* stays in place while scrolling */
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: -1;
+    /* behind all the content */
+
+    pointer-events: none;
+    /* clicks pass through the clouds */
+}
+
+
+/* Big clouds, close to us, moving a little faster */
+body::before {
+
+    background:
+        radial-gradient(circle 110px at 12% 22%, rgba(255, 255, 255, 0.35), transparent 70%),
+        radial-gradient(circle 80px at 22% 26%, rgba(255, 255, 255, 0.30), transparent 70%),
+        radial-gradient(circle 130px at 82% 62%, rgba(255, 255, 255, 0.28), transparent 70%),
+        radial-gradient(circle 90px at 70% 66%, rgba(255, 255, 255, 0.22), transparent 70%);
+
+    animation: floatClouds 26s ease-in-out infinite;
+}
+
+
+/* Small clouds, far away, moving slower.
+   Two speeds make the sky feel deeper. */
+body::after {
+
+    background:
+        radial-gradient(circle 70px at 60% 14%, rgba(255, 255, 255, 0.20), transparent 70%),
+        radial-gradient(circle 100px at 30% 82%, rgba(255, 255, 255, 0.18), transparent 70%),
+        radial-gradient(circle 60px at 90% 30%, rgba(255, 255, 255, 0.16), transparent 70%);
+
+    /* the "reverse" word makes it drift the other way */
+    animation: floatClouds 40s ease-in-out infinite reverse;
+}
+
+
+/* --- 4. Text ------------------------------------------ */
+h1 {
+
+    font-size: 30px;
+
+    /* 300 = light and thin, like the design */
+    font-weight: 300;
+
+    letter-spacing: 1px;
+}
+
+p {
+
+    line-height: 1.7;
+    /* space between lines, easier to read */
+
+    opacity: 0.9;
+    /* slightly faded so headings stand out */
+}
+
+
+/* --- 6. About page ------------------------------------
+   The About page has no class names, so we style it
+   through the elements it contains.
+------------------------------------------------------ */
+h1+p {
+
+    max-width: 500px;
+    /* stops long lines of text */
+
+    margin: 18px auto;
+    /* auto on the sides = centered */
+}
+
+
+/* --- 7. Contact form ----------------------------------
+   Same idea: the form has no class, so we target "form".
+------------------------------------------------------ */
+form {
+
+    width: 90%;
+    max-width: 420px;
+
+    margin: 40px auto;
+    padding: 26px;
+
+    border-radius: var(--radius);
+
+    background: var(--glass);
+
+    /* a thin light edge, gives the "glass" feeling */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    /* blurs whatever is behind the form (the clouds),
+       this is what makes it look like frosted glass */
+    backdrop-filter: blur(12px);
+
+    box-shadow: var(--soft-shadow);
+}
+
+/* Every box inside the form gets space under it */
+form div {
+
+    margin-bottom: 16px;
+}
+
+form label {
+
+    display: block;
+    /* label sits on its own line */
+
+    margin-bottom: 6px;
+
+    font-size: 14px;
+
+    opacity: 0.9;
+}
+
+/* Inputs and the textarea look the same */
+form input,
+form textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 14px;
+
+    font-family: inherit;
+    /* use the same font as the page */
+    font-size: 15px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    color: #14395e;
+
+    /* the colour changes slowly when we click inside */
+    transition: background 0.2s;
+}
+
+/* :focus = when the user clicks inside the field.
+   outline draws a ring around it. */
+form input:focus,
+form textarea:focus {
+
+    background: #ffffff;
+
+    /* a soft ring instead of a hard border */
+    outline: 3px solid rgba(255, 255, 255, 0.45);
+}
+
+
+/* ===================================================
+   8. ANIMATIONS
+   @keyframes describes what changes from start to end.
+   "from" = the beginning, "to" = the end.
+   opacity 0 = invisible, opacity 1 = fully visible.
+   translateY moves the element up (-) or down (+).
+
+   They are written here, in the global file, so every
+   page can use them like this:
+        animation: fadeUp 0.5s ease;
+                   name   time  speed curve
+   =================================================== */
+
+/* Comes down from the top while fading in */
+@keyframes fadeDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Comes up from the bottom while fading in */
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* The clouds.
+   Here we also use "50%", which means the middle of the
+   animation. So the clouds move to the side and then
+   come back. Because start and end are the same, the
+   loop never jumps.
+   In the rules above we wrote "infinite", so it repeats
+   for ever. */
+@keyframes floatClouds {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(40px, -18px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+/* The About text and the Contact form use it too */
+h1+p,
+form {
+
+    animation: fadeUp 0.5s ease;
+}
